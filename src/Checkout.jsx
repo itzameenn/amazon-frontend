@@ -31,8 +31,6 @@ function Checkout() {
 
   const placeOrder = async () => {
 
-  const user = JSON.parse(localStorage.getItem("login"))
-
   if (
   !formData.customerName ||
   !formData.phone ||
@@ -46,6 +44,8 @@ function Checkout() {
   alert("Please fill all details")
   return
 }
+  
+  const user = JSON.parse(localStorage.getItem("user"))
 
   const orderData = {
 

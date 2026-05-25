@@ -67,7 +67,7 @@ function Cart() {
           </h1>
 
           {
-            cart.length === 0 && localStorage.getItem("login") &&
+            cart.length === 0 && localStorage.getItem("token") &&
             <div className="bg-white rounded-2xl shadow-sm p-10 text-center">
               <h1 className="text-2xl font-semibold text-gray-700">
                 Nthengilum add cheyy pishkaa 😭
@@ -78,7 +78,7 @@ function Cart() {
           <div className="space-y-6">
 
           {
-  !localStorage.getItem("login") ? (
+  !localStorage.getItem("token") ? (
 
     <div className="bg-white rounded-3xl shadow-sm p-10 flex flex-col items-center justify-center text-center">
 
@@ -185,7 +185,7 @@ function Cart() {
           </div>
 
           {
-            cart.length > 0 && localStorage.getItem("login") &&
+            cart.length > 0 && localStorage.getItem("token") &&
             <div className="bg-white rounded-2xl shadow-sm p-6 mt-8">
 
               <div className="flex items-center justify-between">

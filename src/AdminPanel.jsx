@@ -50,6 +50,11 @@ export default function AdminPanel() {
             <Layers size={20} />
             <span>Manage Banners</span>
           </Link>
+
+          <Link to="manage-orders" className={linkStyle("manage-orders")}>
+            <Package size={20} />
+            <span>Manage Orders</span>
+          </Link>
         </nav>
 
         {/* Bottom (optional future space) */}
