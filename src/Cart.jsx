@@ -135,6 +135,24 @@ function Cart() {
                         Price: ₹{item.offerPrice || item.price}
                       </p>
 
+                      {item.selectedRam && (
+  <p className="text-sm text-gray-500">
+    RAM: {item.selectedRam}
+  </p>
+)}
+
+{item.selectedStorage && (
+  <p className="text-sm text-gray-500">
+    Storage: {item.selectedStorage}
+  </p>
+)}
+
+{item.selectedSize && (
+  <p className="text-sm text-gray-500">
+    Size: {item.selectedSize}
+  </p>
+)}
+
                       <p className="text-gray-500">
                         Quantity: {item.quantity}
                       </p>

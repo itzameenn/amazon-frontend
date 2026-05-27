@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Menu, X, Home, ShoppingCart, Info, Phone, User, Search } from "lucide-react"
+import { Menu, X, Home, ShoppingCart, Info, Phone, User, Search,  Package, Heart } from "lucide-react"
 import { Link } from "react-router-dom"
 
 function Navbar() {
@@ -121,6 +121,13 @@ function Navbar() {
             <Home size={18} /> Home
           </Link>
 
+<Link
+  to="/wishlist"
+  className="flex items-center gap-2 hover:text-yellow-400 transition"
+>
+  <Heart size={18} /> Wishlist
+</Link>
+
           <Link
             to="/cart"
             className="flex items-center gap-2 hover:text-yellow-400 transition"
@@ -146,8 +153,8 @@ function Navbar() {
   to="/orders"
   className="flex items-center gap-2 hover:text-yellow-400 transition"
 >
-  <ShoppingCart size={18} /> Orders
-</Link>
+  <Package  size={18} /> Orders
+</Link> 
 
           <Link
             to="/about"

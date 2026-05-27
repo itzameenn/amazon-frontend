@@ -11,6 +11,9 @@ function EditProduct() {
   const [imageURL, setImageURL] = useState("");
   const [category, setCategory] = useState("");
   const [categories, setCategories] = useState([])
+  const [ram, setRam] = useState("")
+  const [storage, setStorage] = useState("")
+  const [sizes, setSizes] = useState("")
 
   // FETCH SINGLE PRODUCT
   useEffect(() => {
@@ -22,6 +25,9 @@ function EditProduct() {
         setOfferPrice(data.offerPrice || "")
         setImageURL(data.imageURL);
         setCategory(data.category?._id || data.category);
+        setRam(data.ram?.join(",") || "")
+        setStorage(data.storage?.join(",") || "")
+        setSizes(data.sizes?.join(",") || "")
       });
   }, [id]);
 
@@ -48,6 +54,10 @@ function EditProduct() {
         offerPrice:offerPrice ? Number(offerPrice) : undefined,
         imageURL,
         category,
+
+        ram: ram ? ram.split(",") : [],
+        storage: storage ? storage.split(",") : [],
+        sizes: sizes ? sizes.split(",") : []
       }),
     });
 
@@ -94,6 +104,27 @@ function EditProduct() {
           placeholder="Image URL"
           className="w-full px-4 py-2 border rounded-lg mb-3 focus:ring-2 focus:ring-blue-500"
         />
+
+<input
+  value={ram}
+  onChange={(e) => setRam(e.target.value)}
+  placeholder="RAM (8GB,12GB)"
+  className="w-full px-4 py-2 border rounded-lg mb-3 focus:ring-2 focus:ring-blue-500"
+/>
+
+<input
+  value={storage}
+  onChange={(e) => setStorage(e.target.value)}
+  placeholder="Storage (128GB,256GB)"
+  className="w-full px-4 py-2 border rounded-lg mb-3 focus:ring-2 focus:ring-blue-500"
+/>
+
+<input
+  value={sizes}
+  onChange={(e) => setSizes(e.target.value)}
+  placeholder="Sizes (S,M,L or 28,30)"
+  className="w-full px-4 py-2 border rounded-lg mb-3 focus:ring-2 focus:ring-blue-500"
+/>
 
         <select
   value={category}
