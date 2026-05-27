@@ -7,6 +7,9 @@ function AddProduct() {
   const [categories, setCategories] = useState([])
   const [category, setCategory] = useState("")
   const [offerPrice, setOfferPrice] = useState("")
+  const [ram, setRam] = useState("")
+  const [storage, setStorage] = useState("")
+  const [sizes, setSizes] = useState("")
 
   const getcategories = async () => {
     let res = await fetch("http://localhost:7788/categories")
@@ -32,7 +35,11 @@ function AddProduct() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ name, price: Number(price), offerPrice: offerPrice ? Number(offerPrice):undefined  , imageURL, category }),
+        body: JSON.stringify({ name, price: Number(price), offerPrice: offerPrice ? Number(offerPrice):undefined  , imageURL, category,
+          ram: ram ? ram.split(",") : [],
+          storage: storage ? storage.split(",") : [],
+          sizes: sizes ? sizes.split(",") : []
+         }),
       })
 
       alert("Product Added")
@@ -94,6 +101,30 @@ function AddProduct() {
           required
           className="w-full mb-4 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
         />
+
+<input
+  onChange={(e) => setRam(e.target.value)}
+  value={ram}
+  type="text"
+  placeholder="RAM (8GB,12GB)"
+  className="w-full mb-4 px-4 py-3 border border-gray-300 rounded-lg"
+/>
+
+<input
+  onChange={(e) => setStorage(e.target.value)}
+  value={storage}
+  type="text"
+  placeholder="Storage (128GB,256GB)"
+  className="w-full mb-4 px-4 py-3 border border-gray-300 rounded-lg"
+/>
+
+<input
+  onChange={(e) => setSizes(e.target.value)}
+  value={sizes}
+  type="text"
+  placeholder="Sizes (S,M,L or 28,30)"
+  className="w-full mb-4 px-4 py-3 border border-gray-300 rounded-lg"
+/>
 
         {/* Category Dropdown */}
         <div className="mb-5">
