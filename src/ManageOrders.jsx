@@ -179,6 +179,9 @@ function ManageOrders() {
 
                     <p>📞 {item.phone}</p>
 
+                    <p>💳 Payment: {item.paymentStatus}</p>
+<p>🆔 {item.cashfreeOrderId}</p>
+
                     <p>
                       📍 {item.address?.city}, {item.address?.state}
                     </p>

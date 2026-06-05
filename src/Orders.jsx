@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import Navbar from "./Navbar"
-
+import BASE_URL from "./api"
 function Orders() {
 
   const [orders, setOrders] = useState([])
@@ -11,7 +11,7 @@ function Orders() {
 
   const getOrders = async () => {
     try {
-      const res = await fetch("http://localhost:7788/orders")
+      const res = await fetch(`${BASE_URL}/orders`)
       const data = await res.json()
 
       const userOrders = data.filter(
@@ -131,7 +131,12 @@ function Orders() {
                                 : "bg-red-100 text-red-700"
                             }`}>
                             {item.status}
+                            
                           </span>
+
+                          <p className="text-green-600 font-semibold">
+  Payment: {item.paymentStatus}
+</p>
 
                         </div>
                       </div>

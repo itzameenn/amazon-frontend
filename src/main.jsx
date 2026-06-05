@@ -25,6 +25,9 @@ import ManageOrders from "./ManageOrders"
 import Orders from "./Orders"
 import Wishlist from "./Wishlist"
 
+const user = JSON.parse(localStorage.getItem("user"))
+const isAdmin = user?.role === "admin"
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
 <BrowserRouter>
@@ -47,7 +50,7 @@ createRoot(document.getElementById('root')).render(
   <Route path="/wishlist" element={<Wishlist/>}/>
 
 
-  <Route path='/admin' element={<AdminPanel/>} >
+  <Route path='/admin' element={isAdmin ? <AdminPanel /> : <Navigate to="/" />}>
     <Route index element={<Navigate to="add-category" />} />
     <Route path='add-category' element={<AddCategory/>}/>
     <Route path='manage-categories' element={<ManageCategories/>}/>

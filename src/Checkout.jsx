@@ -44,6 +44,16 @@ function Checkout() {
   alert("Please fill all details")
   return
 }
+
+if (!/^[0-9]{10}$/.test(formData.phone)) {
+  alert("Enter a valid 10-digit phone number")
+  return
+}
+
+if (!/\S+@\S+\.\S+/.test(formData.email)) {
+  alert("Enter a valid email")
+  return
+}
   
   const user = JSON.parse(localStorage.getItem("user"))
 
@@ -70,21 +80,34 @@ function Checkout() {
 
   try {
 
-    const res = await fetch("http://localhost:7788/orders", {
-      method: "POST",
+const res = await fetch("http://localhost:7788/api/payment/create-order", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    totalPrice: totalPrice + 20,
+    customerName: formData.customerName,
+    email: formData.email,
+    phone: formData.phone
+  })
+})
 
-      headers: {
-        "Content-Type": "application/json"
-      },
+const data = await res.json()
 
-      body: JSON.stringify(orderData)
-    })
+orderData.paymentStatus = "paid"
+orderData.cashfreeOrderId = data.orderId
 
-    const data = await res.json()
+const cashfree = new window.Cashfree({
+  mode: "sandbox"
+})
 
-    localStorage.removeItem("cart")
-    
-    window.location.href = "/success"
+localStorage.setItem("pendingOrder", JSON.stringify(orderData))
+
+cashfree.checkout({
+  paymentSessionId: data.paymentSessionId,
+  returnUrl: "http://localhost:5173/success"
+})
 
   } catch (err) {
 

@@ -1,8 +1,41 @@
 import { CheckCircle } from "lucide-react"
 import { Link } from "react-router-dom"
 import Navbar from "./Navbar"
+import { useLocation } from "react-router-dom"
+import { useEffect } from "react"
 
 function OrderSuccess() {
+
+const location = useLocation()
+const search = new URLSearchParams(location.search)
+const orderId = search.get("order_id") || search.get("orderId")
+
+useEffect(() => {
+
+  const saveOrder = async () => {
+
+    const order = JSON.parse(localStorage.getItem("pendingOrder"))
+
+    if (!order) return
+
+localStorage.removeItem("pendingOrder")
+
+await fetch("http://localhost:7788/orders", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify(order)
+})
+
+localStorage.removeItem("cart")
+
+  }
+
+  saveOrder()
+
+}, [])
+
   return (
     <>
       <Navbar />
@@ -35,14 +68,14 @@ function OrderSuccess() {
             <div className="flex justify-between">
               <span className="text-gray-500">Order ID</span>
               <span className="font-semibold text-gray-800">
-                #AMZ2026
+                {orderId || "Processing..."}
               </span>
             </div>
 
             <div className="flex justify-between">
               <span className="text-gray-500">Payment</span>
               <span className="font-semibold text-green-600">
-                Cash on Delivery
+                Paid Online
               </span>
             </div>
 
